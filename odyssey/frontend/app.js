@@ -125,7 +125,10 @@ async function build() {
 function loadLayers(layers) {
   S.layers = { ...(S.layers || {}), ...layers };   // /api/risk sends only the cost layer
   return Promise.all(Object.entries(layers).map(([k, src]) => new Promise((res) => {
-    const im = new Image(); im.onload = () => { S.images[k] = im; res(); }; im.src = src;
+    const im = new Image();
+    im.onload = () => { S.images[k] = im; res(); };
+    im.onerror = () => res();
+    im.src = src;
   })));
 }
 
@@ -405,6 +408,7 @@ canvas.addEventListener("mousemove", (e) => {
   const [r, c] = evtCell(e);
   $("hover").textContent = `row ${r} · col ${c} · x ${c * S.cell} m · y ${r * S.cell} m`;
 });
+canvas.addEventListener("mouseleave", () => { $("hover").textContent = ""; });
 canvas.addEventListener("click", async (e) => {
   $("mapHint").classList.add("gone");
   const [r, c] = evtCell(e);
@@ -778,7 +782,7 @@ bindOut("dropout", "dropoutV", (v) => Math.round(v * 100) + " %");
 bindOut("spec", "specV", (v) => v.toFixed(3));
 bindOut("lam", "lamV", (v) => v.toFixed(2));
 $("lam").addEventListener("change", setRisk);
-$("algo").addEventListener("change", () => { renderCompare(); S.plan.explain = null; plan(); });
+$("algo").addEventListener("change", () => { if (S.plan) { S.plan.explain = null; renderCompare(); } plan(); });
 $("mode").addEventListener("change", async () => { S.tour = null; await loadTargets(); });
 $("showAlts").addEventListener("change", draw);
 $("showTree").addEventListener("change", draw);
