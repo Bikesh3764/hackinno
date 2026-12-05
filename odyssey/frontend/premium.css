@@ -101,8 +101,10 @@ input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; backgroun
 input[type=range]::-moz-range-progress { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #ffb347, #ff8a3d); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%;
   background: #fff; border: 0; box-shadow: 0 0 0 4px rgba(255,179,71,.28), 0 2px 8px rgba(0,0,0,.6); cursor: grab; transition: box-shadow .2s; }
-input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 4px rgba(255,179,71,.28); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 4px rgba(255,179,71,.28); cursor: grab; }
 input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 7px rgba(255,179,71,.25), 0 2px 8px rgba(0,0,0,.6); }
+input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
+input[type=range]:active::-moz-range-thumb { cursor: grabbing; }
 
 /* ---------- flow stepper ---------- */
 .flow { border-radius: 999px; }
