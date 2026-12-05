@@ -14,11 +14,11 @@
 <body>
 <nav class="nav" id="nav">
   <div class="brand">MARS-09 <span>// ODYSSEY</span></div>
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-view="map">Map</button>
-    <button class="tab" data-view="terrain3d">3D</button>
-    <button class="tab" data-view="model">AI model</button>
-    <button class="tab" data-view="about">How it works</button>
+  <div class="tabs" role="tablist" aria-label="Main views">
+    <button class="tab active" role="tab" aria-selected="true" data-view="map">Map</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="terrain3d">3D</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="model">AI model</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="about">How it works</button>
   </div>
   <div class="chips">
     <div class="chip"><span>Status</span><b id="chipStatus">BOOTING</b></div>
@@ -143,7 +143,7 @@
   <section class="panel mapcol">
     <div class="layerbar" id="layerbar"></div>
     <div class="canvaswrap">
-      <canvas id="map" width="800" height="800"></canvas>
+      <canvas id="map" width="800" height="800" role="img" aria-label="Interactive Mars terrain map"></canvas>
       <div class="maphint" id="mapHint">Click the map to inspect</div>
       <div class="hover" id="hover"></div>
       <div class="busy" id="busy"><span>Working…</span></div>
@@ -153,10 +153,10 @@
   </section>
 
   <aside class="panel side">
-    <div class="sidetabs" role="tablist">
-      <button data-st="inspect" class="on">Inspector</button>
-      <button data-st="targets">Targets <i id="tgtCount"></i></button>
-      <button data-st="log">Log <i id="logCount"></i></button>
+    <div class="sidetabs" role="tablist" aria-label="Telemetry inspector">
+      <button data-st="inspect" role="tab" aria-selected="true" class="on">Inspector</button>
+      <button data-st="targets" role="tab" aria-selected="false">Targets <i id="tgtCount"></i></button>
+      <button data-st="log" role="tab" aria-selected="false">Log <i id="logCount"></i></button>
     </div>
     <section class="stab on" id="st-inspect">
       <div id="inspector" class="inspector"><p class="empty">Click any spot on the map.</p></div>
@@ -235,7 +235,7 @@
   </section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="foot">
   <div class="fb">MARS-09 <span>//</span> ODYSSEY</div>
   <div>Team Algo Coders · HackInnovision 2026 · Track A</div>

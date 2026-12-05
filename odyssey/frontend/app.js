@@ -700,7 +700,11 @@ function setTerrain(t) {
 
 // ------------------------------------------------------------------ side tabs + mission flow
 function sideTab(name) {
-  document.querySelectorAll(".sidetabs button").forEach((b) => b.classList.toggle("on", b.dataset.st === name));
+  document.querySelectorAll(".sidetabs button").forEach((b) => {
+    const on = b.dataset.st === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", String(on));
+  });
   document.querySelectorAll(".stab").forEach((t) => t.classList.toggle("on", t.id === "st-" + name));
 }
 document.querySelectorAll(".sidetabs button").forEach((b) => b.addEventListener("click", () => sideTab(b.dataset.st)));
@@ -750,6 +754,13 @@ document.addEventListener("keydown", (e) => {
   const i = "1234567890".indexOf(e.key);
   if (i >= 0 && LAYERS[i] && S.summary) { S.layer = LAYERS[i].key; renderLayerbar(); draw(); }
   if (e.key === " " && S.sim) { e.preventDefault(); $("btnPlay").click(); }
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sim) {
+    e.preventDefault();
+    S.playing = false; $("btnPlay").textContent = "Play";
+    S.step = Math.max(0, Math.min(S.sim.frames.length - 1, S.step + (e.key === "ArrowRight" ? 1 : -1)));
+    $("scrub").value = S.step;
+    onStep();
+  }
 });
 const BANDS = {
   map: ["01 · Map", "Perceive. Plan. Drive.", "Click anywhere on the map to see why."],
@@ -761,7 +772,11 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
   const b = BANDS[t.dataset.view];
   $("bandEyebrow").textContent = b[0]; $("bandTitle").textContent = b[1]; $("bandLead").textContent = b[2];
   if ($("hero").getBoundingClientRect().bottom > 80) $("console").scrollIntoView({ behavior: "smooth" });
-  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+  document.querySelectorAll(".tab").forEach((x) => {
+    const on = x === t;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-selected", String(on));
+  });
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + t.dataset.view));
   if (t.dataset.view === "terrain3d") render3d();
   if (t.dataset.view === "model") window.dispatchEvent(new Event("resize"));
